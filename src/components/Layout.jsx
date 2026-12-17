@@ -115,6 +115,13 @@ const ROUTE_TITLES = {
   '/settings/audit': 'Audit History',
 }
 
+const BOTTOM_NAV = [
+  { to: '/dashboard', label: 'Home', icon: LayoutDashboard, permission: 'dashboard.view' },
+  { to: '/inventory', label: 'Stock', icon: Package, permission: 'inventory.view' },
+  { to: '/sales', label: 'Sales', icon: ReceiptText, permission: 'sales.view' },
+  { to: '/notifications', label: 'Alerts', icon: Bell, permission: 'dashboard.view' },
+]
+
 function Sidebar({ collapsed, onToggle, onNavigate, mobile = false, onClose }) {
   const { can, data } = useStore()
 
@@ -176,9 +183,9 @@ function Sidebar({ collapsed, onToggle, onNavigate, mobile = false, onClose }) {
         <div className="m-3 rounded-2xl border border-white/10 bg-white/6 p-4">
           <div className="mb-2 flex items-center gap-2 text-bakery-100">
             <Users size={16} />
-            <span className="text-xs font-bold uppercase tracking-wider">Demo workspace</span>
+            <span className="text-xs font-bold uppercase tracking-wider">Demo accounts</span>
           </div>
-          <p className="text-xs leading-relaxed text-bakery-100/70">All records are stored in this browser. Use Settings to restore the original demo data.</p>
+          <p className="text-xs leading-relaxed text-bakery-100/70">Sample sign-in accounts for evaluation. Business records come from the server and start empty.</p>
         </div>
       )}
       {collapsed && (
@@ -238,7 +245,7 @@ export default function Layout() {
       )}
 
       <div className={`transition-all duration-300 ${collapsed ? 'lg:pl-[76px]' : 'lg:pl-[264px]'}`}>
-        <header className="sticky top-0 z-30 flex h-[74px] items-center gap-3 border-b border-line bg-canvas/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-canvas/90 px-3 backdrop-blur-md sm:h-[74px] sm:gap-3 sm:px-6 lg:px-8">
           <button type="button" onClick={() => setMobileOpen(true)} className="rounded-xl border border-line/60 bg-white p-2 text-ink shadow-neu-sm active:shadow-neu-press lg:hidden" aria-label="Open menu">
             <Menu size={19} />
           </button>
@@ -296,19 +303,44 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1600px] px-4 py-6 pb-24 sm:px-6 sm:pb-8 lg:px-8 lg:py-8">
+        <main className="mx-auto max-w-[1600px] px-4 py-6 pb-28 sm:px-6 lg:px-8 lg:py-8">
           <Outlet />
         </main>
-        <footer className="border-t border-line px-6 py-5 text-center text-xs text-muted">
+        <footer className="border-t border-line px-6 py-5 pb-24 text-center text-xs text-muted lg:pb-5">
           {data.business.name} · {formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · Internal business use
         </footer>
       </div>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Primary">
+        <div className="mx-auto flex max-w-lg items-stretch justify-around px-1">
+          {BOTTOM_NAV.filter((item) => can(item.permission)).map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) => `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-semibold transition ${isActive ? 'text-bakery-700' : 'text-muted hover:text-ink'}`}
+            >
+              {({ isActive }) => (
+                <>
+                  <span className={`flex h-7 w-10 items-center justify-center rounded-full transition ${isActive ? 'bg-bakery-100' : ''}`}>
+                    <Icon size={18} strokeWidth={isActive ? 2.2 : 1.8} />
+                  </span>
+                  <span className="truncate">{label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+          <button type="button" onClick={() => setMobileOpen(true)} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-semibold text-muted transition hover:text-ink" aria-label="Open full menu">
+            <span className="flex h-7 w-10 items-center justify-center rounded-full"><Menu size={18} strokeWidth={1.8} /></span>
+            <span className="truncate">Menu</span>
+          </button>
+        </div>
+      </nav>
 
       {can('sales.manage') && location.pathname !== '/sales' && (
         <button
           type="button"
           onClick={() => navigate('/sales?new=1')}
-          className="fixed bottom-6 right-5 z-30 flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-chocolate-900 text-white shadow-[8px_8px_18px_rgba(36,30,26,0.22),-4px_-4px_12px_rgba(255,255,255,0.75)] transition hover:-translate-y-0.5 hover:bg-chocolate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-bakery-200 active:translate-y-0 active:scale-95 sm:right-8 sm:w-auto sm:px-5"
+          className="fixed bottom-20 right-5 z-30 flex h-14 w-14 lg:bottom-6 items-center justify-center gap-2 rounded-full bg-chocolate-900 text-white shadow-[8px_8px_18px_rgba(36,30,26,0.22),-4px_-4px_12px_rgba(255,255,255,0.75)] transition hover:-translate-y-0.5 hover:bg-chocolate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-bakery-200 active:translate-y-0 active:scale-95 sm:right-8 sm:w-auto sm:px-5"
           aria-label="Quick record a sale"
           title="Quick record a sale"
         >

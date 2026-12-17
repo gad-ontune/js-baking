@@ -282,7 +282,7 @@ export default function Inventory() {
         actions={<Button variant="primary" icon={Plus} onClick={() => setCreating(true)}>Add item</Button>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Active items" value={number(stock.total)} hint="Currently tracked" icon={Package} tone="bakery" />
         <StatCard label="Low / out of stock" value={number(stock.low + stock.out)} hint="Need replenishment" icon={CircleAlert} tone="red" />
         <StatCard label="Expiry watch" value={number(stock.expiring + stock.expired)} hint={`Within ${warningDays} days or expired`} icon={Boxes} tone="amber" />

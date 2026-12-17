@@ -288,7 +288,7 @@ export default function Users() {
         ) : <EmptyState icon={UsersIcon} title="No users" />}
       </Card>
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <SectionHeading title="Permission matrix" subtitle="Roles are defined on the backend. UI checks only decide which screens to show." />
         <div className="table-wrap">
           <table className="data-table">

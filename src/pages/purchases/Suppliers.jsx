@@ -80,7 +80,7 @@ export default function Suppliers() {
         actions={<Button variant="primary" icon={Plus} onClick={() => setCreating(true)}>Add supplier</Button>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total suppliers" value={number(totals.suppliers)} icon={Truck} tone="bakery" />
         <StatCard label="Active suppliers" value={number(totals.active)} icon={Building2} tone="leaf" />
         <StatCard label="Total spend" value={money(totals.spend)} icon={Truck} tone="slate" />

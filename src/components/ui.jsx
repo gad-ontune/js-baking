@@ -8,10 +8,10 @@ export function Card({ children, className = '', ...props }) {
 
 export function PageHeader({ title, subtitle, actions, eyebrow }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        {eyebrow && <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-bakery-600">{eyebrow}</p>}
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">{title}</h1>
+    <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+      <div className="min-w-0">
+        {eyebrow && <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-bakery-600 sm:text-xs">{eyebrow}</p>}
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -21,9 +21,9 @@ export function PageHeader({ title, subtitle, actions, eyebrow }) {
 
 export function SectionHeading({ title, subtitle, action }) {
   return (
-    <div className="mb-4 flex items-center justify-between gap-3">
-      <div>
-        <h2 className="font-display text-lg font-semibold text-ink">{title}</h2>
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+      <div className="min-w-0">
+        <h2 className="font-display text-base font-semibold text-ink sm:text-lg">{title}</h2>
         {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
       </div>
       {action}
@@ -41,20 +41,20 @@ const toneStyles = {
 
 export function StatCard({ label, value, hint, icon: Icon, tone = 'bakery', trend, loading = false }) {
   return (
-    <Card className="group p-5 transition-shadow hover:shadow-lift">
+    <Card className="group p-3.5 transition-shadow hover:shadow-lift sm:p-5">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate text-xs font-semibold uppercase tracking-wider text-muted">{label}</p>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-muted sm:text-xs">{label}</p>
           {loading ? (
             <div className="mt-3 h-8 w-24 animate-pulse rounded-lg bg-bakery-50" />
           ) : (
-            <p className="num mt-2 font-display text-[1.7rem] font-semibold leading-tight tracking-tight text-ink">{value}</p>
+            <p className="num mt-2 break-words font-display text-xl font-semibold leading-tight tracking-tight text-ink sm:text-[1.7rem]">{value}</p>
           )}
-          {hint && <p className="mt-1.5 text-xs text-muted">{hint}</p>}
+          {hint && <p className="mt-1.5 line-clamp-2 text-[11px] leading-snug text-muted sm:text-xs">{hint}</p>}
         </div>
         {Icon && (
-          <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 ${toneStyles[tone] || toneStyles.bakery}`}>
-            <Icon size={20} strokeWidth={1.8} />
+          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 sm:h-11 sm:w-11 ${toneStyles[tone] || toneStyles.bakery}`}>
+            <Icon size={18} strokeWidth={1.8} />
           </span>
         )}
       </div>
@@ -210,7 +210,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
           <IconButton icon={X} label="Close" onClick={onClose} />
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">{children}</div>
-        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-4 py-4 sm:px-6">{footer}</div>}
+        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-4 py-3.5 sm:px-6 sm:py-4 [&>button]:flex-1 sm:[&>button]:flex-none">{footer}</div>}
       </div>
     </div>
   )
@@ -281,7 +281,7 @@ export function Avatar({ name, size = 'md' }) {
 export function ToastHost() {
   const { toasts, dismissToast } = useStore()
   return (
-    <div className="pointer-events-none fixed bottom-24 right-4 z-[60] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2 sm:bottom-5 sm:right-5">
+    <div className="pointer-events-none fixed bottom-36 right-4 z-[60] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2 lg:bottom-5 lg:right-5">
       {toasts.map((toast) => (
         <div
           key={toast.id}

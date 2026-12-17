@@ -44,9 +44,9 @@ export default function ProductionReport() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <SectionHeading title="Production by product" />
-            <div className="h-72">
+            <div className="h-56 sm:h-72">
               {summary.byProduct.length ? <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={summary.byProduct.slice(0, 8)} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0EAE2" />
@@ -58,9 +58,9 @@ export default function ProductionReport() {
               </ResponsiveContainer> : <EmptyState title="No production data" />}
             </div>
           </Card>
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <SectionHeading title="Production by date" />
-            <div className="h-72">
+            <div className="h-56 sm:h-72">
               {byDate.length ? <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={byDate} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0EAE2" />

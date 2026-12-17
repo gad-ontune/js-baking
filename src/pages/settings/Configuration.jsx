@@ -79,7 +79,7 @@ export default function Configuration() {
         subtitle="Customise the lists and products used throughout the bakery."
       />
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <SectionHeading title="System lists" subtitle="Add or remove values used in forms and filters." />
         <div className="grid gap-4 lg:grid-cols-2">
           {CONFIG_SECTIONS.map((section) => (

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Area,
@@ -44,7 +44,7 @@ import {
   salesByProduct,
 } from '../lib/analytics'
 import { compactMoney, formatDate, inRange, money, number, periodRange, relativeTime } from '../lib/format'
-import { Badge, Button, Card, IconButton, PageHeader, PeriodPicker, SectionHeading, StatCard } from '../components/ui'
+import { Badge, Button, Card, IconButton, PeriodPicker, SectionHeading, StatCard } from '../components/ui'
 
 const CHART_COLORS = ['#B66D3F', '#DDA981', '#7F4328', '#2E8B62', '#A8B5A0', '#D9A44C']
 const tooltipStyle = {
@@ -53,6 +53,31 @@ const tooltipStyle = {
   boxShadow: '0 12px 32px rgba(36,30,26,0.10)',
   fontSize: 12,
   fontFamily: 'Plus Jakarta Sans, sans-serif',
+}
+
+const HERO_PHRASES = [
+  'Fresh numbers from the oven.',
+  'Let’s make today rise.',
+  'Sweet results, one sale at a time.',
+  'Every loaf tells a story.',
+]
+
+function BouncyWord({ text }) {
+  const tones = ['text-bakery-700', 'text-leaf-600', 'text-amber-500', 'text-blue-600', 'text-red-500', 'text-chocolate-700']
+  return (
+    <span aria-label={text}>
+      {Array.from(text).map((char, index) => (
+        <span
+          key={`${char}-${index}`}
+          aria-hidden="true"
+          className={`bouncy-letter inline-block ${tones[index % tones.length]}`}
+          style={{ animationDelay: `${(index % 10) * 90}ms` }}
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </span>
+      ))}
+    </span>
+  )
 }
 
 function ActivityIcon({ type }) {
@@ -97,21 +122,41 @@ export default function Dashboard() {
     return 'Good evening'
   })()
 
+  const [phraseIndex, setPhraseIndex] = useState(0)
+  useEffect(() => {
+    const timer = window.setInterval(() => setPhraseIndex((index) => (index + 1) % HERO_PHRASES.length), 4000)
+    return () => window.clearInterval(timer)
+  }, [])
+
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="Business overview"
-        title={`${greeting}, ${currentUser?.name.split(' ')[0] || 'there'} 👋`}
-        subtitle={`Here is how ${data.business.name} is performing right now.`}
-        actions={
-          <>
+      <section className="card relative overflow-hidden bg-gradient-to-br from-white via-bakery-50 to-leaf-50 p-4 sm:p-6">
+        <span className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-bakery-200/60 blur-2xl" />
+        <span className="pointer-events-none absolute -bottom-14 left-1/3 h-32 w-32 rounded-full bg-leaf-200/50 blur-2xl" />
+        <span className="pointer-events-none absolute right-1/4 top-2 h-10 w-10 animate-pulse rounded-full bg-amber-200/60 blur-xl" />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-bakery-600 sm:text-[11px]">
+              {formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}
+            </p>
+            <h1 className="mt-2 font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+              <BouncyWord text={greeting} />,{' '}
+              <span className="text-chocolate-800">{currentUser?.name.split(' ')[0] || 'there'}</span>{' '}
+              <span className="animate-wave inline-block">👋</span>
+            </h1>
+            <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
+              <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-leaf-500" />
+              <span key={phraseIndex} className="animate-fade-in">{HERO_PHRASES[phraseIndex]}</span>
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             <PeriodPicker period={period} onPeriodChange={setPeriod} custom={custom} onCustomChange={setCustom} />
             <Link to="/sales"><Button variant="primary" icon={Plus}>Record sale</Button></Link>
-          </>
-        }
-      />
+          </div>
+        </div>
+      </section>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Today's sales" value={money(todaySummary.revenue)} hint={`${todaySummary.salesCount} transactions today`} icon={ReceiptText} tone="leaf" />
         <StatCard label="Today's expenses" value={money(todaySummary.operatingExpenses)} hint={`${todaySummary.expenseCount} expenses recorded`} icon={Wallet} tone="red" />
         <StatCard label="Today's estimated profit" value={money(todaySummary.netProfit)} hint={todaySummary.basis} icon={TrendingUp} tone="bakery" />
@@ -120,12 +165,12 @@ export default function Dashboard() {
         <StatCard label="Monthly estimated profit" value={money(monthSummary.netProfit)} hint={`${monthSummary.netMargin.toFixed(1)}% net margin`} icon={TrendingUp} tone="bakery" />
       </div>
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <SectionHeading title="Inventory at a glance" subtitle={`${stock.total} active items · valued at ${money(stock.value)}`} />
           <Link to="/inventory" className="text-sm font-semibold text-bakery-700 hover:underline">View all inventory →</Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             { label: 'Total items', value: number(stock.total), icon: Package, tone: 'text-bakery-600', to: '/inventory' },
             { label: 'Low stock', value: number(stock.low), icon: Boxes, tone: 'text-amber-600', to: '/inventory/low-stock' },
@@ -143,9 +188,9 @@ export default function Dashboard() {
       </Card>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Sales performance" subtitle={`Revenue and profit · ${periodLabel(period, custom)}`} action={<Badge tone="leaf">{money(summary.revenue)} revenue</Badge>} />
-          <div className="h-72">
+          <div className="h-56 sm:h-72">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={series} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
                 <defs>
@@ -169,9 +214,9 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Revenue vs expenses" subtitle="How much came in compared with what went out" action={<Badge tone={summary.netProfit >= 0 ? 'leaf' : 'red'}>{money(summary.netProfit)} net</Badge>} />
-          <div className="h-72">
+          <div className="h-56 sm:h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={series} margin={{ top: 8, right: 8, left: -18, bottom: 0 }} barGap={3}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F0EAE2" />
@@ -185,7 +230,7 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Inventory distribution" subtitle="Stock value by category" />
           <div className="flex flex-col items-center gap-4 sm:flex-row">
             <div className="h-56 w-full sm:w-[46%]">
@@ -210,7 +255,7 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Best-selling products" subtitle={`By revenue · ${periodLabel(period, custom)}`} />
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">

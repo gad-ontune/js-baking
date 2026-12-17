@@ -305,7 +305,7 @@ export default function Sales() {
         actions={<Button variant="primary" icon={Plus} onClick={() => { setCreating(true); setFormError('') }}>Record sale</Button>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Sales revenue" value={money(summary.revenue)} hint={`${summary.salesCount} valid transactions`} icon={Banknote} tone="leaf" />
         <StatCard label="Average sale" value={money(summary.salesCount ? summary.revenue / summary.salesCount : 0)} icon={ShoppingBag} tone="bakery" />
         <StatCard label="Recorded COGS" value={money(summary.cogs)} hint="From configured product costs" icon={ReceiptText} tone="slate" />

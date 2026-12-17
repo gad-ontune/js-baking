@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
-import { Building2, MapPin, Phone, RotateCcw, Save, Store } from 'lucide-react'
+import { Building2, MapPin, Phone, Save, Store } from 'lucide-react'
 import { useStore } from '../../lib/store'
 import { formatDate } from '../../lib/format'
 import { isFiniteNumber, isValidEmail } from '../../lib/security'
-import { Button, Card, ConfirmDialog, Field, PageHeader, SectionHeading } from '../../components/ui'
+import { Button, Card, Field, PageHeader, SectionHeading } from '../../components/ui'
 
 export default function BusinessProfile() {
-  const { data, mutate, addAudit, notify, resetDemo } = useStore()
+  const { data, mutate, addAudit, notify } = useStore()
   const [form, setForm] = useState(data.business)
-  const [resetting, setResetting] = useState(false)
   const set = (key, value) => setForm((current) => ({ ...current, [key]: value }))
   useEffect(() => { setForm(data.business) }, [data.business])
 
@@ -72,18 +71,16 @@ export default function BusinessProfile() {
           </Card>
 
           <Card className="p-6">
-            <SectionHeading title="Workspace data" subtitle="This demo stores records in your browser." />
+            <SectionHeading title="Workspace data" subtitle="Live counts of records stored on the server." />
             <div className="space-y-3">
               <div className="flex items-center justify-between rounded-xl border border-line p-3 text-sm"><span className="text-muted">Inventory items</span><span className="num font-semibold">{data.inventory.length}</span></div>
               <div className="flex items-center justify-between rounded-xl border border-line p-3 text-sm"><span className="text-muted">Sales records</span><span className="num font-semibold">{data.sales.length}</span></div>
               <div className="flex items-center justify-between rounded-xl border border-line p-3 text-sm"><span className="text-muted">Audit events</span><span className="num font-semibold">{data.auditLogs.length}</span></div>
-              <Button variant="danger" icon={RotateCcw} className="w-full" onClick={() => setResetting(true)}>Restore demo data</Button>
             </div>
           </Card>
         </div>
       </div>
 
-      {resetting && <ConfirmDialog open onClose={() => setResetting(false)} onConfirm={() => { resetDemo(); setResetting(false); setForm(data.business) }} danger title="Restore original demo data?" description="All changes made during this session will be discarded and the seeded data will return." confirmLabel="Restore data" />}
     </div>
   )
 }

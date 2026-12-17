@@ -51,7 +51,7 @@ export default function PurchaseReport() {
           <StatCard label="Suppliers" value={number(new Set(purchases.map((purchase) => purchase.supplierId)).size)} tone="slate" />
         </div>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Supplier spend and balances" subtitle="Across all recorded purchases" />
           <div className="table-wrap">
             <table className="data-table">
@@ -94,7 +94,7 @@ export default function PurchaseReport() {
           </div>
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Expenditure notes" />
           <p className="text-sm leading-relaxed text-muted">
             Purchase totals are recorded as inventory acquisitions, not operating expenses. This keeps profit calculations accurate: goods bought in a period are not automatically treated as goods consumed in that same period.

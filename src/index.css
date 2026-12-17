@@ -123,6 +123,36 @@
   }
 }
 
+@keyframes letter-bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-6px) rotate(-4deg); }
+  45% { transform: translateY(1px) rotate(3deg); }
+  65% { transform: translateY(-2px) rotate(-1deg); }
+}
+
+.bouncy-letter {
+  animation: letter-bounce 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes wave-hand {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+
+.animate-wave {
+  animation: wave-hand 2.2s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouncy-letter,
+  .animate-wave {
+    animation: none;
+  }
+}
+
 @media (max-width: 640px) {
   body {
     overflow-x: hidden;
@@ -140,12 +170,20 @@
 
   .data-table th,
   .data-table td {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding: 0.6rem 0.75rem;
   }
 
   .card {
     border-radius: 1rem;
+    box-shadow: 4px 4px 10px rgba(154, 171, 194, 0.35), -4px -4px 10px rgba(255, 255, 255, 0.9);
+  }
+
+  .badge {
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
   }
 }
 

@@ -36,19 +36,11 @@ def test_demo_seed_creates_all_roles(monkeypatch):
         users = {user.username: user.role for user in db.query(User).all()}
         assert users == {'amina': 'owner', 'brian': 'staff', 'wanjiku': 'manager'}
 
-        # One command must also prepare a complete, useful business dataset.
-        assert db.query(BusinessRecord).count() > 100
-        inventory = [
-            record.payload for record in db.query(BusinessRecord)
-            .filter(BusinessRecord.kind == 'inventory').all()
-        ]
-        assert any(item['expiryDate'] for item in inventory)
-        assert any(item['quantity'] <= item['minQuantity'] for item in inventory)
+        # Accounts only: the workspace starts empty, with no mock business data.
+        assert db.query(BusinessRecord).count() == 0
 
-        # A second run must not reset existing accounts, passwords or records.
-        before = db.query(BusinessRecord).count()
+        # A second run must not reset existing accounts or passwords.
         assert seed_demo.main() == 0
         assert {user.username: user.role for user in db.query(User).all()} == users
-        assert db.query(BusinessRecord).count() == before
     finally:
         db.close()

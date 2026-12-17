@@ -36,7 +36,7 @@ export default function StockMovements() {
     <div className="space-y-6">
       <PageHeader eyebrow="Audit trail" title="Stock Movements" subtitle="Every stock change is preserved with quantities, reasons and references." />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Recorded movements" value={number(stats.total)} icon={History} tone="bakery" />
         <StatCard label="Stock in" value={number(stats.incoming, 2)} hint="Units received" icon={ArrowDownToLine} tone="leaf" />
         <StatCard label="Stock out" value={number(stats.outgoing, 2)} hint="Units issued or sold" icon={ArrowUpFromLine} tone="red" />

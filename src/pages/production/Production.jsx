@@ -81,14 +81,14 @@ export default function Production() {
         actions={<Button variant="primary" icon={Plus} onClick={() => setCreating(true)}>Add production record</Button>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Units produced" value={number(summary.totalUnits)} hint="In selected period" icon={Factory} tone="bakery" />
         <StatCard label="Production records" value={number(summary.recordCount)} icon={Factory} tone="slate" />
         <StatCard label="Top product" value={summary.byProduct[0]?.name || '—'} hint={summary.byProduct[0] ? `${number(summary.byProduct[0].quantity)} units` : ''} icon={Factory} tone="leaf" />
         <StatCard label="Products recorded" value={number(summary.byProduct.length)} icon={Factory} tone="amber" />
       </div>
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div><h2 className="font-display text-lg font-semibold">Production by product</h2><p className="text-xs text-muted">Units recorded in the selected period</p></div>
           <PeriodPicker period={period} onPeriodChange={setPeriod} custom={custom} onCustomChange={setCustom} />

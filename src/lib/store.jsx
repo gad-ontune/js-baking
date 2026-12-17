@@ -265,32 +265,6 @@ export function StoreProvider({ children }) {
   // no-op rather than a second, weaker session authority.
   const touchSession = useCallback(() => {}, [])
 
-  const resetDemo = useCallback(async () => {
-    // Profile and configuration are local-only settings, so restore those
-    // alongside the server's business collections.
-    const fresh = createSeedData()
-    const restoreLocalSettings = (previous) => ({
-      ...previous,
-      business: fresh.business,
-      config: fresh.config,
-      auditLogs: fresh.auditLogs,
-      users: previous.users,
-    })
-    try {
-      await api.resetDemoBusiness()
-      setData(restoreLocalSettings)
-      await hydrateBusiness()
-      notify('Demo business data restored to its original state.')
-      return { ok: true }
-    } catch {
-      // Offline fallback only: a later successful hydration restores the
-      // server dataset again, so this is never treated as authoritative.
-      setData((previous) => ({ ...restoreLocalSettings(previous), ...fresh }))
-      notify('Server unavailable — demo data restored in this browser only.', 'error')
-      return { ok: false }
-    }
-  }, [hydrateBusiness, notify])
-
   const value = useMemo(
     () => ({
       data,
@@ -312,10 +286,9 @@ export function StoreProvider({ children }) {
       signOut,
       changePassword,
       touchSession,
-      resetDemo,
       setDirectory,
     }),
-    [data, mutate, addAudit, businessWrite, hydrateBusiness, notify, toasts, dismissToast, currentUser, authStatus, apiAvailable, hydrated, can, signIn, completeMfa, refreshUser, signOut, changePassword, touchSession, resetDemo, setDirectory],
+    [data, mutate, addAudit, businessWrite, hydrateBusiness, notify, toasts, dismissToast, currentUser, authStatus, apiAvailable, hydrated, can, signIn, completeMfa, refreshUser, signOut, changePassword, touchSession, setDirectory],
   )
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>

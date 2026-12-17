@@ -36,7 +36,7 @@ export default function ProductPerformance() {
           <StatCard label="Product profit" value={money(products.reduce((sum, product) => sum + product.profit, 0))} hint={summary.basis} tone="leaf" />
         </div>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Revenue by product" subtitle="Best sellers ranked by recorded revenue" />
           <div className="h-80">
             {products.length ? <ResponsiveContainer width="100%" height="100%">
@@ -73,7 +73,7 @@ export default function ProductPerformance() {
               </table>
             </div>
           </Card>
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <SectionHeading title="Quick insights" />
             <div className="space-y-5">
               <div>

@@ -54,7 +54,7 @@ export default function InventoryReport() {
           <StatCard label="Expiry watch" value={number(summary.expiring + summary.expired)} tone="amber" />
         </div>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Stock value by category" />
           <div className="table-wrap">
             <table className="data-table">

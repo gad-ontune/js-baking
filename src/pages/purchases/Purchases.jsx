@@ -312,7 +312,7 @@ export default function Purchases() {
         actions={<Button variant="primary" icon={Plus} onClick={() => setCreating(true)}>New purchase</Button>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total purchases" value={money(stats.total)} hint={`${stats.count} purchases in period`} icon={Receipt} tone="bakery" />
         <StatCard label="Amount paid" value={money(stats.paid)} icon={Banknote} tone="leaf" />
         <StatCard label="Outstanding balance" value={money(stats.balance)} icon={Truck} tone="red" />

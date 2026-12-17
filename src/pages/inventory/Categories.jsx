@@ -111,7 +111,7 @@ export default function InventoryCategories() {
         {!categories.length && <Card className="sm:col-span-2 xl:col-span-3"><EmptyState icon={Tags} title="No categories" description="Add your first category to organise inventory." /></Card>}
       </div>
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <SectionHeading title="How categories are used" subtitle="Categories power inventory filters, stock valuation and reports." />
         <div className="grid gap-3 text-sm text-muted sm:grid-cols-3">
           <div className="rounded-xl bg-bakery-50 p-4"><Boxes size={18} className="mb-2 text-bakery-600" /><p className="font-semibold text-ink">Inventory grouping</p><p className="mt-1 text-xs">Every item belongs to one category for fast filtering.</p></div>

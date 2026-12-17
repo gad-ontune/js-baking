@@ -87,7 +87,7 @@ export default function FinancialReport() {
           </Card>
         </div>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <SectionHeading title="Revenue, costs and profit" subtitle="Daily movement across the selected period" />
           <div className="h-80">
             {series.length ? <ResponsiveContainer width="100%" height="100%">
@@ -108,7 +108,7 @@ export default function FinancialReport() {
         </Card>
 
         <div className="grid gap-5 lg:grid-cols-3">
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <SectionHeading title="Sales by payment method" />
             <div className="space-y-3">
               {paymentMethods.map((entry) => (
@@ -117,7 +117,7 @@ export default function FinancialReport() {
               {!paymentMethods.length && <p className="text-sm text-muted">No sales recorded.</p>}
             </div>
           </Card>
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <SectionHeading title="Expenses by category" />
             <div className="space-y-3">
               {expenseByCategory.slice(0, 8).map((entry) => (
@@ -126,7 +126,7 @@ export default function FinancialReport() {
               {!expenseByCategory.length && <p className="text-sm text-muted">No expenses recorded.</p>}
             </div>
           </Card>
-          <Card className="p-5">
+          <Card className="p-4 sm:p-5">
             <SectionHeading title="Monthly revenue trend" />
             <div className="space-y-3">
               {monthly.map((entry) => (

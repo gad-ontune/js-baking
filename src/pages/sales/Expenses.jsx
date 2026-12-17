@@ -85,7 +85,7 @@ export default function Expenses() {
         actions={<Button variant="primary" icon={Plus} onClick={() => setCreating(true)}>Add expense</Button>}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total expenses" value={money(total)} hint="In selected period" icon={CircleDollarSign} tone="red" />
         <StatCard label="Transactions" value={number(inPeriod.length)} icon={ReceiptText} tone="bakery" />
         <StatCard label="Average expense" value={money(average)} icon={CircleDollarSign} tone="slate" />
@@ -93,7 +93,7 @@ export default function Expenses() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
             <div><h2 className="font-display text-lg font-semibold">Expenses by category</h2><p className="text-xs text-muted">Where operating costs are going</p></div>
             <PeriodPicker period={period} onPeriodChange={setPeriod} custom={custom} onCustomChange={setCustom} />
@@ -112,7 +112,7 @@ export default function Expenses() {
             ) : <EmptyState icon={CircleDollarSign} title="No expenses in this period" />}
           </div>
         </Card>
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <h2 className="font-display text-lg font-semibold">Category breakdown</h2>
           <p className="mb-4 text-xs text-muted">Share of total operating expenses</p>
           <div className="space-y-3">
