@@ -149,7 +149,7 @@ function SaleForm({ data, onClose, onSave, error: externalError }) {
               const available = product?.trackedItemId ? data.inventory.find((item) => item.id === product.trackedItemId)?.quantity : null
               const isNew = Boolean(line.productName?.trim()) && !product
               return (
-                <div key={index} className="grid gap-2 rounded-xl border border-line bg-[#FCFAF7] p-2 sm:grid-cols-[1.5fr_0.7fr_0.9fr_auto]">
+                <div key={index} className="grid gap-2 rounded-xl border border-line/60 bg-white p-2 shadow-neu-sm sm:grid-cols-[1.5fr_0.7fr_0.9fr_auto]">
                   <div>
                     <input
                       list="sale-product-options"
@@ -187,7 +187,7 @@ function SaleForm({ data, onClose, onSave, error: externalError }) {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl bg-[#FCFAF7] p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-muted">Subtotal</p><p className="num font-semibold">{money(subtotal)}</p></div>
+          <div className="rounded-xl bg-white p-3 shadow-neu-sm"><p className="text-[10px] font-bold uppercase tracking-wider text-muted">Subtotal</p><p className="num font-semibold">{money(subtotal)}</p></div>
           <div className="rounded-xl bg-leaf-50 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-leaf-700">Sale total</p><p className="num font-display text-xl font-semibold text-leaf-700">{money(total)}</p></div>
           <div className="rounded-xl bg-bakery-50 p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-bakery-700">Recorded COGS</p><p className="num font-semibold text-bakery-800">{money(cost)}</p></div>
         </div>
@@ -215,7 +215,7 @@ function SaleDetails({ sale, data, onClose, onVoid }) {
           <tbody>{sale.items.map((line, index) => <tr key={index}><td className="font-semibold">{line.name}</td><td className="num">{line.quantity}</td><td className="num">{money(line.unitPrice)}</td><td className="num font-semibold">{money(line.subtotal)}</td></tr>)}</tbody>
         </table>
       </div>
-      <div className="space-y-2 rounded-xl bg-[#FCFAF7] p-4 text-sm">
+      <div className="space-y-2 rounded-xl bg-white p-4 text-sm shadow-neu-sm">
         <div className="flex justify-between"><span className="text-muted">Subtotal</span><span className="num">{money(sale.subtotal)}</span></div>
         <div className="flex justify-between"><span className="text-muted">Discount</span><span className="num text-red-600">−{money(sale.discount)}</span></div>
         <div className="flex justify-between border-t border-line pt-2 font-bold"><span>Total</span><span className="num text-leaf-600">{money(sale.total)}</span></div>

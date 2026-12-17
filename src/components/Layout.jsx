@@ -119,23 +119,23 @@ function Sidebar({ collapsed, onToggle, onNavigate, mobile = false, onClose }) {
   const { can, data } = useStore()
 
   return (
-    <aside className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-line bg-white transition-all duration-300 ${collapsed ? 'w-[76px]' : 'w-[264px]'}`}>
-      <div className={`flex h-[74px] items-center border-b border-line ${collapsed ? 'justify-center px-2' : 'justify-between px-5'}`}>
+    <aside className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-chocolate-800 bg-chocolate-900 text-bakery-50 shadow-[8px_0_24px_rgba(36,30,26,0.10)] transition-all duration-300 ${collapsed ? 'w-[76px]' : 'w-[264px]'}`}>
+      <div className={`flex h-[74px] items-center border-b border-white/10 ${collapsed ? 'justify-center px-2' : 'justify-between px-5'}`}>
         <NavLink to="/dashboard" className="flex items-center gap-3" onClick={onNavigate}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bakery-600 font-display text-base font-bold text-white shadow-sm">{data.business.logoText?.slice(0, 2) || 'C'}</span>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bakery-200 font-display text-base font-bold text-chocolate-900 shadow-neu-sm">{data.business.logoText?.slice(0, 2) || 'C'}</span>
           {!collapsed && (
             <span className="min-w-0">
-              <span className="block truncate font-display text-base font-bold leading-tight text-ink">{data.business.name}</span>
-              <span className="block truncate text-[10px] font-semibold uppercase tracking-widest text-bakery-600">Business Suite</span>
+              <span className="block truncate font-display text-base font-bold leading-tight text-white">{data.business.name}</span>
+              <span className="block truncate text-[10px] font-semibold uppercase tracking-widest text-bakery-200/80">Business Suite</span>
             </span>
           )}
         </NavLink>
         {!collapsed && (mobile ? (
-          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-muted hover:bg-bakery-50 hover:text-ink" aria-label="Close menu">
+          <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-bakery-100/70 hover:bg-white/10 hover:text-white" aria-label="Close menu">
             <X size={18} />
           </button>
         ) : (
-          <button type="button" onClick={onToggle} className="rounded-lg p-1.5 text-muted hover:bg-bakery-50 hover:text-ink" aria-label="Collapse sidebar">
+          <button type="button" onClick={onToggle} className="rounded-lg p-1.5 text-bakery-100/70 hover:bg-white/10 hover:text-white" aria-label="Collapse sidebar">
             <ChevronLeft size={18} />
           </button>
         ))}
@@ -147,7 +147,7 @@ function Sidebar({ collapsed, onToggle, onNavigate, mobile = false, onClose }) {
           if (!visibleItems.length) return null
           return (
             <div key={group.label} className="mb-5">
-              {!collapsed && <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted/70">{group.label}</p>}
+              {!collapsed && <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-bakery-100/45">{group.label}</p>}
               <div className="space-y-0.5">
                 {visibleItems.map(({ to, label, icon: Icon }) => (
                   <NavLink
@@ -157,13 +157,13 @@ function Sidebar({ collapsed, onToggle, onNavigate, mobile = false, onClose }) {
                     title={collapsed ? label : undefined}
                     className={({ isActive }) =>
                       `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                        isActive ? 'bg-bakery-600 text-white shadow-sm' : 'text-[#5C5149] hover:bg-bakery-50 hover:text-ink'
+                        isActive ? 'bg-bakery-500 text-white shadow-[inset_2px_2px_5px_rgba(255,255,255,0.12),0_6px_14px_rgba(0,0,0,0.18)]' : 'text-bakery-100/75 hover:bg-white/8 hover:text-white'
                       } ${collapsed ? 'justify-center' : ''}`
                     }
                   >
                     <Icon size={18} strokeWidth={1.8} className="shrink-0" />
                     {!collapsed && <span className="truncate">{label}</span>}
-                    {collapsed && <span className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap rounded-lg bg-ink px-2.5 py-1.5 text-xs text-white group-hover:block">{label}</span>}
+                    {collapsed && <span className="pointer-events-none absolute left-full ml-3 hidden whitespace-nowrap rounded-lg bg-chocolate-950 px-2.5 py-1.5 text-xs text-white shadow-lift group-hover:block">{label}</span>}
                   </NavLink>
                 ))}
               </div>
@@ -173,16 +173,16 @@ function Sidebar({ collapsed, onToggle, onNavigate, mobile = false, onClose }) {
       </nav>
 
       {!collapsed && (
-        <div className="m-3 rounded-2xl bg-bakery-50 p-4">
-          <div className="mb-2 flex items-center gap-2 text-bakery-700">
+        <div className="m-3 rounded-2xl border border-white/10 bg-white/6 p-4">
+          <div className="mb-2 flex items-center gap-2 text-bakery-100">
             <Users size={16} />
             <span className="text-xs font-bold uppercase tracking-wider">Demo workspace</span>
           </div>
-          <p className="text-xs leading-relaxed text-bakery-800/80">All records are stored in this browser. Use Settings to restore the original demo data.</p>
+          <p className="text-xs leading-relaxed text-bakery-100/70">All records are stored in this browser. Use Settings to restore the original demo data.</p>
         </div>
       )}
       {collapsed && (
-        <button type="button" onClick={onToggle} className="m-3 flex h-10 items-center justify-center rounded-xl border border-line text-muted hover:bg-bakery-50" aria-label="Expand sidebar">
+        <button type="button" onClick={onToggle} className="m-3 flex h-10 items-center justify-center rounded-xl border border-white/10 text-bakery-100/70 hover:bg-white/10 hover:text-white" aria-label="Expand sidebar">
           <ChevronRight size={18} />
         </button>
       )}
@@ -239,7 +239,7 @@ export default function Layout() {
 
       <div className={`transition-all duration-300 ${collapsed ? 'lg:pl-[76px]' : 'lg:pl-[264px]'}`}>
         <header className="sticky top-0 z-30 flex h-[74px] items-center gap-3 border-b border-line bg-canvas/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-          <button type="button" onClick={() => setMobileOpen(true)} className="rounded-xl border border-line bg-white p-2 text-ink lg:hidden" aria-label="Open menu">
+          <button type="button" onClick={() => setMobileOpen(true)} className="rounded-xl border border-line/60 bg-white p-2 text-ink shadow-neu-sm active:shadow-neu-press lg:hidden" aria-label="Open menu">
             <Menu size={19} />
           </button>
           <div className="min-w-0">
@@ -259,7 +259,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => { navigate('/notifications'); setUserMenuOpen(false) }}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white text-ink transition hover:border-bakery-300"
+              className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-line/60 bg-white text-ink shadow-neu-sm transition hover:text-bakery-800 hover:shadow-neu active:shadow-neu-press"
               aria-label="Open notification centre"
               title="Notification centre"
             >
@@ -270,7 +270,7 @@ export default function Layout() {
               <button
                 type="button"
                 onClick={() => setUserMenuOpen((value) => !value)}
-                className="flex items-center gap-2 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-2.5 transition hover:border-bakery-300"
+                className="flex items-center gap-2 rounded-xl border border-line/60 bg-white py-1.5 pl-1.5 pr-2.5 shadow-neu-sm transition hover:shadow-neu active:shadow-neu-press"
               >
                 <Avatar name={currentUser?.name || 'User'} size="sm" />
                 <span className="hidden text-left sm:block">
@@ -296,7 +296,7 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto max-w-[1600px] px-4 py-6 pb-24 sm:px-6 sm:pb-8 lg:px-8 lg:py-8">
           <Outlet />
         </main>
         <footer className="border-t border-line px-6 py-5 text-center text-xs text-muted">
@@ -308,7 +308,7 @@ export default function Layout() {
         <button
           type="button"
           onClick={() => navigate('/sales?new=1')}
-          className="fixed bottom-6 right-5 z-30 flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-bakery-600 text-white shadow-lift transition hover:-translate-y-0.5 hover:bg-bakery-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-bakery-200 active:translate-y-0 active:scale-95 sm:right-8 sm:w-auto sm:px-5"
+          className="fixed bottom-6 right-5 z-30 flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-chocolate-900 text-white shadow-[8px_8px_18px_rgba(36,30,26,0.22),-4px_-4px_12px_rgba(255,255,255,0.75)] transition hover:-translate-y-0.5 hover:bg-chocolate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-bakery-200 active:translate-y-0 active:scale-95 sm:right-8 sm:w-auto sm:px-5"
           aria-label="Quick record a sale"
           title="Quick record a sale"
         >

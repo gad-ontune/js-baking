@@ -93,7 +93,7 @@ export function IconButton({ icon: Icon, label, className = '', ...props }) {
       type="button"
       aria-label={label}
       title={label}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-white text-muted transition hover:border-bakery-300 hover:bg-bakery-50 hover:text-ink ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line/60 bg-white text-muted shadow-neu-sm transition hover:text-bakery-800 hover:shadow-neu active:shadow-neu-press ${className}`}
       {...props}
     >
       <Icon size={16} />
@@ -210,7 +210,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
           <IconButton icon={X} label="Close" onClick={onClose} />
         </div>
         <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6">{children}</div>
-        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-[#FCFAF7] px-4 py-4 sm:px-6">{footer}</div>}
+        {footer && <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-4 py-4 sm:px-6">{footer}</div>}
       </div>
     </div>
   )
@@ -281,7 +281,7 @@ export function Avatar({ name, size = 'md' }) {
 export function ToastHost() {
   const { toasts, dismissToast } = useStore()
   return (
-    <div className="pointer-events-none fixed bottom-5 right-5 z-[60] flex w-[calc(100%-2.5rem)] max-w-sm flex-col gap-2">
+    <div className="pointer-events-none fixed bottom-24 right-4 z-[60] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2 sm:bottom-5 sm:right-5">
       {toasts.map((toast) => (
         <div
           key={toast.id}

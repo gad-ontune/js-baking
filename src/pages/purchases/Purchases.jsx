@@ -99,7 +99,7 @@ function PurchaseForm({ data, onClose, onSave }) {
           </div>
           <div className="space-y-2">
             {form.lines.map((line, index) => (
-              <div key={index} className="grid gap-2 rounded-xl border border-line bg-[#FCFAF7] p-2 sm:grid-cols-[1.6fr_0.8fr_0.9fr_auto]">
+              <div key={index} className="grid gap-2 rounded-xl border border-line/60 bg-white p-2 shadow-neu-sm sm:grid-cols-[1.6fr_0.8fr_0.9fr_auto]">
                 <Select value={line.itemId} onChange={(event) => setLine(index, 'itemId', event.target.value)}>
                   <option value="">Select item…</option>
                   {purchasable.map((item) => <option key={item.id} value={item.id}>{item.name} ({item.unit})</option>)}

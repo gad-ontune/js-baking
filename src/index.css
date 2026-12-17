@@ -51,7 +51,7 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-white shadow-card;
+    @apply rounded-2xl border border-white/80 bg-white shadow-card;
   }
 
   .btn {
@@ -59,23 +59,23 @@
   }
 
   .btn-primary {
-    @apply btn bg-bakery-600 text-white shadow-sm hover:bg-bakery-700 active:scale-[0.98];
+    @apply btn bg-bakery-700 text-white shadow-neu hover:bg-bakery-800 active:scale-[0.98] active:shadow-neu-press;
   }
 
   .btn-secondary {
-    @apply btn border border-line bg-white text-ink hover:border-bakery-300 hover:bg-bakery-50 active:scale-[0.98];
+    @apply btn border border-line/60 bg-white text-ink shadow-neu-sm hover:text-bakery-800 hover:shadow-neu active:scale-[0.98] active:shadow-neu-press;
   }
 
   .btn-ghost {
-    @apply btn text-muted hover:bg-bakery-50 hover:text-ink;
+    @apply btn text-muted hover:bg-white hover:text-ink hover:shadow-neu-sm;
   }
 
   .btn-danger {
-    @apply btn border border-red-200 bg-red-50 text-red-700 hover:bg-red-100;
+    @apply btn border border-red-100 bg-red-50 text-red-700 shadow-neu-sm hover:bg-red-100 active:shadow-neu-press;
   }
 
   .input {
-    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-bakery-400 focus:ring-4 focus:ring-bakery-100;
+    @apply w-full rounded-xl border border-line/70 bg-white px-3.5 py-2.5 text-sm text-ink shadow-neu-inset outline-none transition placeholder:text-muted/70 focus:border-bakery-400 focus:ring-4 focus:ring-bakery-100;
   }
 
   .label {
@@ -95,7 +95,7 @@
   }
 
   .data-table th {
-    @apply whitespace-nowrap border-b border-line bg-[#FCFAF7] px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-muted;
+    @apply whitespace-nowrap border-b border-line bg-white px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-muted;
   }
 
   .data-table td {
@@ -142,6 +142,10 @@
   .data-table td {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
+  }
+
+  .card {
+    border-radius: 1rem;
   }
 }
 

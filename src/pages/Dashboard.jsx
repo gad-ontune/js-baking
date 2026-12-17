@@ -133,7 +133,7 @@ export default function Dashboard() {
             { label: 'Expiring soon', value: number(stock.expiring + stock.expired), icon: Apple, tone: 'text-amber-600', to: '/inventory/expiry' },
             { label: 'Stock value', value: compactMoney(stock.value), icon: CircleDollarSign, tone: 'text-leaf-600', to: '/reports/inventory' },
           ].map(({ label, value, icon: Icon, tone, to }) => (
-            <Link key={label} to={to} className="group rounded-xl border border-line bg-[#FCFAF7] p-4 transition hover:border-bakery-300 hover:bg-bakery-50">
+            <Link key={label} to={to} className="group rounded-xl border border-line/60 bg-white p-4 shadow-neu-sm transition hover:-translate-y-0.5 hover:shadow-neu">
               <Icon size={18} className={tone} />
               <p className="num mt-3 font-display text-xl font-semibold text-ink">{value}</p>
               <p className="mt-0.5 text-xs text-muted">{label}</p>

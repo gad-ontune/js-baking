@@ -8,10 +8,18 @@ export default {
         display: ['Fraunces', 'Georgia', 'serif'],
       },
       colors: {
-        canvas: '#FAF7F2',
+        canvas: '#F4F7FB',
         ink: '#241E1A',
         muted: '#7A6F66',
-        line: '#E9E1D7',
+        line: '#E3E8EF',
+        chocolate: {
+          50: '#F8F3F1',
+          100: '#EFE7E3',
+          700: '#5A3426',
+          800: '#3F231A',
+          900: '#2C1812',
+          950: '#1E100C',
+        },
         bakery: {
           50: '#FBF5EE',
           100: '#F5E7D6',
@@ -33,8 +41,12 @@ export default {
         },
       },
       boxShadow: {
-        card: '0 1px 2px rgba(36,30,26,0.04), 0 8px 24px rgba(36,30,26,0.04)',
-        lift: '0 12px 32px rgba(36,30,26,0.10)',
+        card: '8px 8px 18px rgba(166, 180, 200, 0.35), -8px -8px 18px rgba(255,255,255,0.95)',
+        lift: '12px 12px 24px rgba(166, 180, 200, 0.38), -10px -10px 22px rgba(255,255,255,0.96)',
+        neu: '6px 6px 14px rgba(166, 180, 200, 0.35), -6px -6px 14px rgba(255,255,255,0.95)',
+        'neu-sm': '4px 4px 10px rgba(166, 180, 200, 0.30), -4px -4px 10px rgba(255,255,255,0.95)',
+        'neu-inset': 'inset 4px 4px 8px rgba(166, 180, 200, 0.30), inset -4px -4px 8px rgba(255,255,255,0.9)',
+        'neu-press': 'inset 3px 3px 7px rgba(166, 180, 200, 0.35), inset -3px -3px 7px rgba(255,255,255,0.75)',
       },
       borderRadius: {
         xl: '0.9rem',

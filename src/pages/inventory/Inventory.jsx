@@ -162,7 +162,7 @@ function MovementDialog({ item, onClose }) {
       footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" onClick={submit}>Record movement</Button></>}
     >
       <div className="space-y-4">
-        <div className="rounded-xl border border-line bg-[#FCFAF7] p-3 text-xs">
+        <div className="rounded-xl border border-line/60 bg-white p-3 text-xs shadow-neu-sm">
           <span className="text-muted">Current status: </span>
           <StatusPill status={status} />
         </div>
