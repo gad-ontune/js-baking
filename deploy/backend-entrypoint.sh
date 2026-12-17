@@ -17,7 +17,7 @@ echo '[jsbh] Applying database migrations...'
 if [ "${DATABASE_URL:-}" != "${DATABASE_URL#sqlite}" ]; then
   # SQLite demo/dev fallback: create tables directly when migrations are unavailable/incompatible.
   (cd /app && python - <<'PYTHON'
-from backend.app.db import Base, engine
+from backend.app.database import Base, engine
 import backend.app.models  # noqa: F401
 Base.metadata.create_all(bind=engine)
 print('[jsbh] SQLite schema ready.')
