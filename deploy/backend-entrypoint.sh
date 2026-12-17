@@ -14,7 +14,18 @@ fi
 
 # 2. Apply migrations as the schema owner, never as the runtime API role.
 echo '[jsbh] Applying database migrations...'
-alembic upgrade head
+if [ "${DATABASE_URL:-}" != "${DATABASE_URL#sqlite}" ]; then
+  # SQLite demo/dev fallback: create tables directly when migrations are unavailable/incompatible.
+  (cd /app && python - <<'PYTHON'
+from backend.app.db import Base, engine
+import backend.app.models  # noqa: F401
+Base.metadata.create_all(bind=engine)
+print('[jsbh] SQLite schema ready.')
+PYTHON
+  )
+else
+  alembic upgrade head
+fi
 
 # 3. Refresh grants so new tables are covered and audit_logs stays append-only.
 if [ -n "${MIGRATION_DATABASE_URL:-}" ]; then
