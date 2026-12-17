@@ -4,6 +4,7 @@
 # the deployment.
 set -eu
 
+export PYTHONPATH="/app:${PYTHONPATH:-}"
 cd /app/backend
 
 # 1. Create the dedicated schema-owner and runtime roles (no-op on SQLite).
@@ -54,8 +55,9 @@ if [ "${JSBH_ALLOW_DEMO_SEED:-}" = 'true' ]; then
 fi
 
 echo '[jsbh] Starting API workers...'
+cd /app
 exec uvicorn backend.app.main:app \
   --host 0.0.0.0 \
-  --port 8000 \
+  --port "${PORT:-8000}" \
   --workers "${JSBH_API_WORKERS:-2}" \
   --no-access-log
