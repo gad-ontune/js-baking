@@ -8,10 +8,10 @@ export default {
         display: ['Fraunces', 'Georgia', 'serif'],
       },
       colors: {
-        canvas: '#F4F7FB',
+        canvas: '#DEE7F2',
         ink: '#241E1A',
         muted: '#7A6F66',
-        line: '#E3E8EF',
+        line: '#CBD7E5',
         chocolate: {
           50: '#F8F3F1',
           100: '#EFE7E3',
@@ -41,12 +41,12 @@ export default {
         },
       },
       boxShadow: {
-        card: '8px 8px 18px rgba(166, 180, 200, 0.35), -8px -8px 18px rgba(255,255,255,0.95)',
-        lift: '12px 12px 24px rgba(166, 180, 200, 0.38), -10px -10px 22px rgba(255,255,255,0.96)',
-        neu: '6px 6px 14px rgba(166, 180, 200, 0.35), -6px -6px 14px rgba(255,255,255,0.95)',
-        'neu-sm': '4px 4px 10px rgba(166, 180, 200, 0.30), -4px -4px 10px rgba(255,255,255,0.95)',
-        'neu-inset': 'inset 4px 4px 8px rgba(166, 180, 200, 0.30), inset -4px -4px 8px rgba(255,255,255,0.9)',
-        'neu-press': 'inset 3px 3px 7px rgba(166, 180, 200, 0.35), inset -3px -3px 7px rgba(255,255,255,0.75)',
+        card: '10px 10px 22px rgba(154, 171, 194, 0.42), -10px -10px 22px rgba(255,255,255,0.92)',
+        lift: '14px 14px 28px rgba(154, 171, 194, 0.46), -12px -12px 24px rgba(255,255,255,0.94)',
+        neu: '7px 7px 16px rgba(154, 171, 194, 0.40), -7px -7px 16px rgba(255,255,255,0.92)',
+        'neu-sm': '5px 5px 12px rgba(154, 171, 194, 0.35), -5px -5px 12px rgba(255,255,255,0.92)',
+        'neu-inset': 'inset 4px 4px 8px rgba(154, 171, 194, 0.32), inset -4px -4px 8px rgba(255,255,255,0.88)',
+        'neu-press': 'inset 3px 3px 7px rgba(154, 171, 194, 0.38), inset -3px -3px 7px rgba(255,255,255,0.72)',
       },
       borderRadius: {
         xl: '0.9rem',
