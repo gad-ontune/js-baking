@@ -311,17 +311,17 @@ export default function Layout() {
         </footer>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden" aria-label="Primary">
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-chocolate-800 bg-chocolate-900/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(36,30,26,0.25)] backdrop-blur-md lg:hidden" aria-label="Primary">
         <div className="mx-auto flex max-w-lg items-stretch justify-around px-1">
           {BOTTOM_NAV.filter((item) => can(item.permission)).map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
-              className={({ isActive }) => `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-semibold transition ${isActive ? 'text-bakery-700' : 'text-muted hover:text-ink'}`}
+              className={({ isActive }) => `flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-semibold transition ${isActive ? 'text-white' : 'text-bakery-100/60 hover:text-white'}`}
             >
               {({ isActive }) => (
                 <>
-                  <span className={`flex h-7 w-10 items-center justify-center rounded-full transition ${isActive ? 'bg-bakery-100' : ''}`}>
+                  <span className={`flex h-7 w-10 items-center justify-center rounded-full transition ${isActive ? 'bg-bakery-500 text-white shadow-[inset_2px_2px_5px_rgba(255,255,255,0.12),0_4px_10px_rgba(0,0,0,0.2)]' : ''}`}>
                     <Icon size={18} strokeWidth={isActive ? 2.2 : 1.8} />
                   </span>
                   <span className="truncate">{label}</span>
@@ -329,7 +329,7 @@ export default function Layout() {
               )}
             </NavLink>
           ))}
-          <button type="button" onClick={() => setMobileOpen(true)} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-semibold text-muted transition hover:text-ink" aria-label="Open full menu">
+          <button type="button" onClick={() => setMobileOpen(true)} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-2 text-[10px] font-semibold text-bakery-100/60 transition hover:text-white" aria-label="Open full menu">
             <span className="flex h-7 w-10 items-center justify-center rounded-full"><Menu size={18} strokeWidth={1.8} /></span>
             <span className="truncate">Menu</span>
           </button>
