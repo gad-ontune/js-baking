@@ -85,8 +85,9 @@ export function StoreProvider({ children }) {
     restoredRef.current = true
     let active = true
 
-    api.me()
-      .then((user) => {
+    const bootstrap = async (attempt = 0) => {
+      try {
+        const user = await api.me()
         if (!active) return
         setCurrentUser(user)
         setAuthStatus('authenticated')
@@ -96,14 +97,19 @@ export function StoreProvider({ children }) {
           // Non-owners cannot list users; their own record is still authoritative.
           if (active) setDirectory([user])
         })
-      })
-      .catch((error) => {
+      } catch (error) {
         if (!active) return
+        if (error.network && attempt < 2) {
+          window.setTimeout(() => { if (active) void bootstrap(attempt + 1) }, 2500 * (attempt + 1))
+          return
+        }
         setCurrentUser(null)
         setAuthStatus('anonymous')
         setApiAvailable(!error.network)
-      })
+      }
+    }
 
+    void bootstrap()
     return () => { active = false }
   }, [setDirectory, hydrateBusiness])
 

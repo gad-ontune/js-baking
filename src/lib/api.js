@@ -104,7 +104,7 @@ export function createApiClient({
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       })
     } catch (error) {
-      throw new ApiError('The security API is unavailable. Check that the backend is running.', {
+      throw new ApiError('The security API is unavailable. It may be starting up; try again in a moment.', {
         network: true,
       })
     }
