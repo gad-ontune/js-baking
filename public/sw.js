@@ -1,4 +1,4 @@
-const CACHE_NAME = 'js-baking-house-shell-v2'
+const CACHE_NAME = 'js-baking-house-shell-v3'
 const SHELL = [
   '/',
   '/index.html',
@@ -40,7 +40,11 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     try {
-      const response = await fetch(event.request)
+      // Navigations always hit the network so a new deployment is picked up.
+      const request = event.request.mode === 'navigate'
+        ? new Request(event.request, { cache: 'no-store' })
+        : event.request
+      const response = await fetch(request)
       if (response.ok && isCacheable(new URL(event.request.url))) {
         const cache = await caches.open(CACHE_NAME)
         cache.put(event.request, response.clone())
