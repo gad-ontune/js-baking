@@ -2,10 +2,13 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager, suppress
 
+from pathlib import Path
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .alerting import alerting_configured
 from .audit import verify_chain
@@ -133,6 +136,21 @@ def create_app() -> FastAPI:
     @app.get('/health', tags=['system'])
     def health() -> dict[str, str]:
         return {'status': 'ok'}
+
+    dist = Path(__file__).resolve().parents[2] / 'dist'
+    if dist.is_dir():
+        assets = dist / 'assets'
+        if assets.is_dir():
+            app.mount('/assets', StaticFiles(directory=assets), name='assets')
+
+        @app.get('/{full_path:path}', include_in_schema=False)
+        def spa(full_path: str):
+            if full_path.startswith('api/'):
+                return JSONResponse(status_code=404, content={'detail': 'Not found.'})
+            candidate = (dist / full_path).resolve()
+            if full_path and candidate.is_file() and dist in candidate.parents:
+                return FileResponse(candidate)
+            return FileResponse(dist / 'index.html')
 
     return app
 
