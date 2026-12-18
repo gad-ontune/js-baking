@@ -63,7 +63,7 @@ const HERO_PHRASES = [
 ]
 
 function BouncyWord({ text }) {
-  const tones = ['text-bakery-700', 'text-leaf-600', 'text-amber-500', 'text-blue-600', 'text-red-500', 'text-chocolate-700']
+  const tones = ['text-bakery-200', 'text-amber-200', 'text-leaf-200', 'text-sky-200', 'text-rose-200', 'text-white']
   return (
     <span aria-label={text}>
       {Array.from(text).map((char, index) => (
@@ -130,22 +130,22 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <section className="card relative overflow-hidden bg-gradient-to-br from-white via-bakery-50 to-leaf-50 p-4 sm:p-6">
-        <span className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-bakery-200/60 blur-2xl" />
-        <span className="pointer-events-none absolute -bottom-14 left-1/3 h-32 w-32 rounded-full bg-leaf-200/50 blur-2xl" />
-        <span className="pointer-events-none absolute right-1/4 top-2 h-10 w-10 animate-pulse rounded-full bg-amber-200/60 blur-xl" />
+      <section className="card relative overflow-hidden border-chocolate-800 bg-gradient-to-br from-chocolate-900 via-chocolate-900 to-chocolate-800 p-4 sm:p-6">
+        <span className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-bakery-500/25 blur-2xl" />
+        <span className="pointer-events-none absolute -bottom-14 left-1/3 h-32 w-32 rounded-full bg-leaf-500/20 blur-2xl" />
+        <span className="pointer-events-none absolute right-1/4 top-2 h-10 w-10 animate-pulse rounded-full bg-amber-400/30 blur-xl" />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-bakery-600 sm:text-[11px]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-bakery-200/80 sm:text-[11px]">
               {formatDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}
             </p>
-            <h1 className="mt-2 font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+            <h1 className="mt-2 font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-white sm:text-4xl">
               <BouncyWord text={greeting} />,{' '}
-              <span className="text-chocolate-800">{currentUser?.name.split(' ')[0] || 'there'}</span>{' '}
+              <span className="text-bakery-200">{currentUser?.name.split(' ')[0] || 'there'}</span>{' '}
               <span className="animate-wave inline-block">👋</span>
             </h1>
-            <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
-              <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-leaf-500" />
+            <p className="mt-2 flex items-center gap-1.5 text-sm text-bakery-100/70">
+              <span className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-leaf-300" />
               <span key={phraseIndex} className="animate-fade-in">{HERO_PHRASES[phraseIndex]}</span>
             </p>
           </div>
